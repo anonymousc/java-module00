@@ -114,24 +114,60 @@ public class Program {
         }
         return TiAnWe;
     }
+    static boolean StringCmp(char[] Student,char[] attendee)
+    {
+        int j = 0, i = 0;
+        while (i < Student.length && j <  attendee.length) 
+        {
+            if(Student[i] != attendee[j])
+                return false;
+            i++;
+            j++;
+        }
+        return true;
+    }
+    static char[] FindStudentName(char[] attendee)
+    {
+        char[] NewName = new char[attendee.length + 1];
+        int i = 0;
+        while(i < attendee.length) 
+        {
+            NewName[i] = attendee[i];
+            if(attendee[i] == ' ')
+                break;
+            i++;
+        }
+        return NewName;
+    }
+    static char[] GetSecondHalf(char[] attendee,int start)
+    {
+        char[] NewArray = new char[attendee.length + 1];
+        int i =  start, j = 0;
+        while (i < attendee.length) 
+        {
+            NewArray[j++] = attendee[i++];     
+        }
+        return NewArray;
+    }
     static boolean CheckStudentAttendence(char[][] Students, char[] attendence)
     {
-        char[] temp = new char[10];
-        int i = 0;
-        boolean flag = true;
+        int i = 0, pos = 0;
+        boolean flag = false;
+        char[] temp = new char[attendence.length];
+        temp = FindStudentName(attendence);
         for (; Students[i] != null; i++)
         {
-            System.out.println(i);
-            temp = attendence;
-            temp[Students[i].length] = '\0';
-            if(temp.equals(Students[i]) == true)
+            if(StringCmp(Students[i], temp) == true)
             {
-                flag = false;
+                flag = true;
                 break;
             }
         }
-        if(Students[i - 1].length > attendence.length)
-            flag = false;
+        pos = i == 0 ? i : i - 1;
+        if(Students[pos].length == attendence.length)
+            return flag = false;
+        temp = GetSecondHalf(attendence, Students[pos].length);
+        flag = temp[0] != ' ' && temp.length < 2 ;
         return flag;
     }
     static char[][] LoadAttendance(char[][] Students, int[][] MonthArr)
